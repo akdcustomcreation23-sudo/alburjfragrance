@@ -1,0 +1,441 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Crown, Award, Package, Users, DollarSign, TrendingUp, Shield, Headphones, Check, Loader2, ArrowRight } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { useAuth } from '../context/AuthContext';
+
+const benefits = [
+  {
+    icon: DollarSign,
+    title: 'Wholesale Pricing',
+    description: 'Enjoy up to 40% off retail prices on all products.'
+  },
+  {
+    icon: Package,
+    title: 'Exclusive Products',
+    description: 'Access our full product catalog including exclusive releases.'
+  },
+  {
+    icon: Users,
+    title: 'Marketing Support',
+    description: 'Get professional product images, videos, and marketing materials.'
+  },
+  {
+    icon: TrendingUp,
+    title: 'Growth Potential',
+    description: 'Join a growing brand with excellent customer retention.'
+  },
+  {
+    icon: Shield,
+    title: 'Protected Territory',
+    description: 'Get exclusive rights to your region (for qualified partners).'
+  },
+  {
+    icon: Headphones,
+    title: 'Dedicated Support',
+    description: 'Personal account manager to help you succeed.'
+  }
+];
+
+const tiers = [
+  {
+    name: 'Bronze',
+    discount: '20%',
+    monthly: 'PKR 25,000+',
+    features: ['Wholesale pricing', 'Product images', 'Basic marketing', 'Email support']
+  },
+  {
+    name: 'Silver',
+    discount: '30%',
+    monthly: 'PKR 75,000+',
+    features: ['Better wholesale pricing', 'Full marketing kit', 'Priority shipping', 'WhatsApp support']
+  },
+  {
+    name: 'Gold',
+    discount: '40%',
+    monthly: 'PKR 150,000+',
+    features: ['Best wholesale pricing', 'Exclusive products', 'Dedicated manager', 'Priority support']
+  }
+];
+
+export function ResellerPage() {
+  const { user } = useAuth();
+  const [step, setStep] = useState(1);
+  const [formData, setFormData] = useState({
+    full_name: '',
+    business_name: '',
+    email: user?.email || '',
+    phone: '',
+    whatsapp: '',
+    country: 'Pakistan',
+    city: '',
+    instagram: '',
+    facebook: '',
+    tiktok: '',
+    website: '',
+    expected_sales: '',
+    agree: false
+  });
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const { error } = await supabase
+        .from('reseller_applications')
+        .insert([{
+          full_name: formData.full_name,
+          business_name: formData.business_name || null,
+          email: formData.email,
+          phone: formData.phone,
+          whatsapp_number: formData.whatsapp || null,
+          country: formData.country,
+          city: formData.city,
+          social_media: {
+            instagram: formData.instagram,
+            facebook: formData.facebook,
+            tiktok: formData.tiktok
+          },
+          website: formData.website || null,
+          expected_monthly_sales: formData.expected_sales || null,
+          status: 'pending'
+        }]);
+
+      if (!error) {
+        setSubmitted(true);
+      }
+    } catch {
+      // Handle error
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen pt-32 pb-20">
+      {/* Hero */}
+      <div className="relative py-20 bg-brand-charcoal overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=1600')] opacity-10 bg-cover bg-center" />
+        <div className="relative mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
+          <Crown className="w-12 h-12 text-gold-500 mx-auto mb-6" />
+          <h1 className="text-4xl md:text-5xl font-serif mb-6">Become a Reseller Partner</h1>
+          <p className="text-xl text-gray-300 mb-8">
+            Join our network of successful fragrance entrepreneurs. Enjoy wholesale pricing,
+            exclusive products, and dedicated support.
+          </p>
+          <div className="flex flex-wrap justify-center gap-6 text-center">
+            {[
+              { label: 'Active Resellers', value: '500+' },
+              { label: 'Avg. Monthly Profit', value: 'PKR 50K+' },
+              { label: 'Countries', value: '15+' }
+            ].map((stat, i) => (
+              <div key={i} className="bg-brand-black/50 px-6 py-4 rounded-lg">
+                <div className="text-3xl font-semibold text-gold-500">{stat.value}</div>
+                <div className="text-gray-400 text-sm">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Benefits */}
+      <div className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-serif mb-4">Partner Benefits</h2>
+            <p className="text-gray-400">Everything you need to build a successful fragrance business</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {benefits.map((benefit, i) => (
+              <div
+                key={i}
+                className="bg-brand-charcoal border border-brand-gray rounded-xl p-6 hover:border-gold-500/30 transition-colors"
+              >
+                <div className="w-12 h-12 rounded-lg bg-gold-500/10 flex items-center justify-center mb-4">
+                  <benefit.icon className="w-6 h-6 text-gold-500" />
+                </div>
+                <h3 className="font-semibold mb-2">{benefit.title}</h3>
+                <p className="text-gray-400 text-sm">{benefit.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Tiers */}
+      <div className="py-20 bg-brand-charcoal px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-serif mb-4">Reseller Tiers</h2>
+            <p className="text-gray-400">Grow with us and unlock better benefits</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {tiers.map((tier, i) => (
+              <div
+                key={i}
+                className={`bg-brand-darker rounded-xl p-6 border ${
+                  tier.name === 'Silver' ? 'border-gold-500' : 'border-brand-gray'
+                }`}
+              >
+                <h3 className="text-xl font-serif text-gold-500 mb-2">{tier.name}</h3>
+                <div className="text-3xl font-semibold mb-1">{tier.discount} OFF</div>
+                <div className="text-gray-400 text-sm mb-6">Monthly sales: {tier.monthly}</div>
+                <ul className="space-y-3">
+                  {tier.features.map((feature, j) => (
+                    <li key={j} className="flex items-center gap-2 text-sm text-gray-300">
+                      <Check className="w-4 h-4 text-gold-500" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Application Form */}
+      <div className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl">
+          <div className="text-center mb-12">
+            <Award className="w-12 h-12 text-gold-500 mx-auto mb-4" />
+            <h2 className="text-3xl font-serif mb-4">Apply Now</h2>
+            <p className="text-gray-400">Fill in your details to become a reseller partner</p>
+          </div>
+
+          {submitted ? (
+            <div className="bg-brand-charcoal border border-gold-500 rounded-xl p-8 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gold-500/20 flex items-center justify-center">
+                <Check className="w-8 h-8 text-gold-500" />
+              </div>
+              <h3 className="text-2xl font-serif mb-4">Application Submitted!</h3>
+              <p className="text-gray-400 mb-6">
+                Thank you for your interest. Our team will review your application and contact you within 2-3 business days.
+              </p>
+              <Link to="/shop" className="btn-primary inline-flex items-center gap-2">
+                Browse Products <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="bg-brand-charcoal border border-brand-gray rounded-xl p-8 space-y-6">
+              {/* Progress */}
+              <div className="flex items-center gap-4 mb-8">
+                {[1, 2, 3].map(s => (
+                  <div
+                    key={s}
+                    className={`flex-1 h-1 rounded ${
+                      step >= s ? 'bg-gold-500' : 'bg-brand-gray'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {step === 1 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold mb-4">Personal Information</h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Full Name *</label>
+                      <input
+                        type="text"
+                        value={formData.full_name}
+                        onChange={e => setFormData({ ...formData, full_name: e.target.value })}
+                        className="input-field"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Business Name (Optional)</label>
+                      <input
+                        type="text"
+                        value={formData.business_name}
+                        onChange={e => setFormData({ ...formData, business_name: e.target.value })}
+                        className="input-field"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Email *</label>
+                      <input
+                        type="email"
+                        value={formData.email}
+                        onChange={e => setFormData({ ...formData, email: e.target.value })}
+                        className="input-field"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Phone *</label>
+                      <input
+                        type="tel"
+                        value={formData.phone}
+                        onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                        className="input-field"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    disabled={!formData.full_name || !formData.email || !formData.phone}
+                    className="btn-primary w-full"
+                  >
+                    Continue
+                  </button>
+                </div>
+              )}
+
+              {step === 2 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold mb-4">Location & Social</h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Country *</label>
+                      <select
+                        value={formData.country}
+                        onChange={e => setFormData({ ...formData, country: e.target.value })}
+                        className="input-field"
+                        required
+                      >
+                        <option>Pakistan</option>
+                        <option>United Arab Emirates</option>
+                        <option>Saudi Arabia</option>
+                        <option>United Kingdom</option>
+                        <option>United States</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">City *</label>
+                      <input
+                        type="text"
+                        value={formData.city}
+                        onChange={e => setFormData({ ...formData, city: e.target.value })}
+                        className="input-field"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">WhatsApp Number</label>
+                    <input
+                      type="tel"
+                      value={formData.whatsapp}
+                      onChange={e => setFormData({ ...formData, whatsapp: e.target.value })}
+                      className="input-field"
+                    />
+                  </div>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Instagram</label>
+                      <input
+                        type="text"
+                        value={formData.instagram}
+                        onChange={e => setFormData({ ...formData, instagram: e.target.value })}
+                        className="input-field"
+                        placeholder="@username"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Facebook</label>
+                      <input
+                        type="text"
+                        value={formData.facebook}
+                        onChange={e => setFormData({ ...formData, facebook: e.target.value })}
+                        className="input-field"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">TikTok</label>
+                      <input
+                        type="text"
+                        value={formData.tiktok}
+                        onChange={e => setFormData({ ...formData, tiktok: e.target.value })}
+                        className="input-field"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex gap-4">
+                    <button type="button" onClick={() => setStep(1)} className="btn-secondary flex-1">
+                      Back
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setStep(3)}
+                      disabled={!formData.country || !formData.city}
+                      className="btn-primary flex-1"
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {step === 3 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold mb-4">Business Details</h3>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Website (Optional)</label>
+                    <input
+                      type="url"
+                      value={formData.website}
+                      onChange={e => setFormData({ ...formData, website: e.target.value })}
+                      className="input-field"
+                      placeholder="https://"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Expected Monthly Sales *</label>
+                    <select
+                      value={formData.expected_sales}
+                      onChange={e => setFormData({ ...formData, expected_sales: e.target.value })}
+                      className="input-field"
+                      required
+                    >
+                      <option value="">Select range</option>
+                      <option value="under-25k">Under PKR 25,000</option>
+                      <option value="25k-75k">PKR 25,000 - 75,000</option>
+                      <option value="75k-150k">PKR 75,000 - 150,000</option>
+                      <option value="150k+">Over PKR 150,000</option>
+                    </select>
+                  </div>
+                  <label className="flex items-start gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={formData.agree}
+                      onChange={e => setFormData({ ...formData, agree: e.target.checked })}
+                      className="w-4 h-4 mt-1 rounded border-brand-gray bg-brand-gray text-gold-500"
+                      required
+                    />
+                    <span className="text-sm text-gray-400">
+                      I agree to the{' '}
+                      <Link to="/terms" className="text-gold-500 hover:text-gold-400">Terms & Conditions</Link>
+                      {' '}and understand this is a reseller partnership application subject to approval.
+                    </span>
+                  </label>
+                  <div className="flex gap-4">
+                    <button type="button" onClick={() => setStep(2)} className="btn-secondary flex-1">
+                      Back
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={!formData.expected_sales || !formData.agree || loading}
+                      className="btn-primary flex-1"
+                    >
+                      {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Submit Application'}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

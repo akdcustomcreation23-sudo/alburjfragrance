@@ -1,0 +1,100 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Crown, Award, Users, Heart, Sparkles, Target } from 'lucide-react';
+
+export function AboutPage() {
+  return (
+    <div className="min-h-screen pt-32 pb-20">
+      {/* Hero */}
+      <div className="relative py-20 bg-brand-charcoal overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=1600')] opacity-10 bg-cover bg-center" />
+        <div className="relative mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
+          <h1 className="text-4xl md:text-5xl font-serif mb-6">Our Story</h1>
+          <p className="text-xl text-gray-300">
+            Crafting luxury fragrances for the discerning connoisseur since our inception.
+          </p>
+        </div>
+      </div>
+
+      {/* Story */}
+      <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-16">
+        <div className="prose prose-invert prose-lg max-w-none">
+          <p className="text-gray-300 leading-relaxed">
+            Alburj Fragrance was born from a passion for the art of perfumery and a vision to bring
+            world-class luxury fragrances to Pakistan. Our journey began with a simple belief: that
+            everyone deserves access to premium, long-lasting fragrances without the premium price tag.
+          </p>
+          <p className="text-gray-300 leading-relaxed">
+            We source our fragrance notes from the finest perfumery regions around the world - oud from
+            the finest Cambodian and Indian plantations, roses from Bulgaria's Valley of Roses, and
+            bergamot from the sun-drenched groves of Calabria. Each ingredient is carefully selected
+            and blended to create unique olfactory experiences.
+          </p>
+          <p className="text-gray-300 leading-relaxed">
+            Our name, Alburj, means "The Tower" in Arabic - symbolizing our aspiration to be a beacon
+            of excellence in the fragrance industry. We are committed to quality, authenticity, and
+            customer satisfaction in every bottle we create.
+          </p>
+        </div>
+      </div>
+
+      {/* Values */}
+      <div className="bg-brand-charcoal py-20">
+        <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+          <h2 className="text-3xl font-serif text-center mb-12">Our Values</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: Award,
+                title: 'Quality First',
+                description: 'We never compromise on quality. Every ingredient is sourced from trusted suppliers and tested for excellence.'
+              },
+              {
+                icon: Heart,
+                title: 'Customer Love',
+                description: "Our customers are at the heart of everything we do. Your satisfaction is our ultimate measure of success."
+              },
+              {
+                icon: Sparkles,
+                title: 'Innovation',
+                description: 'We constantly explore new combinations and techniques to create unique, memorable fragrances.'
+              },
+              {
+                icon: Target,
+                title: 'Authenticity',
+                description: 'Every bottle comes with our seal of authenticity. We stand behind every product we sell.'
+              },
+              {
+                icon: Users,
+                title: 'Community',
+                description: 'We support our reseller partners and build lasting relationships with our fragrance community.'
+              },
+              {
+                icon: Crown,
+                title: 'Luxury Accessible',
+                description: 'Premium fragrances should be accessible to all. We make luxury affordable.'
+              }
+            ].map((item, i) => (
+              <div key={i} className="text-center p-6">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gold-500/10 flex items-center justify-center">
+                  <item.icon className="w-8 h-8 text-gold-500" />
+                </div>
+                <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
+                <p className="text-gray-400 text-sm">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* CTA */}
+      <div className="py-20 px-4 sm:px-6 lg:px-8 text-center">
+        <h2 className="text-3xl font-serif mb-4">Ready to Experience Alburj?</h2>
+        <p className="text-gray-400 mb-8">Browse our collection and find your signature scent today.</p>
+        <Link to="/shop" className="btn-primary">
+          Shop Now
+        </Link>
+      </div>
+    </div>
+  );
+}
